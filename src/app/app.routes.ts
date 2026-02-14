@@ -1,13 +1,12 @@
 import { RouterModule, Routes } from '@angular/router';
-
+import { authGuard } from './core/guards/auth-guard';
+import { isLoggedGuard } from './core/guards/is-logged-guard';
 
 export const routes: Routes = [
-
-
   {
     path: '',
     redirectTo: 'home',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
   {
     path: '', 
@@ -16,10 +15,9 @@ export const routes: Routes = [
     children: [
       {
         path: 'home',
-        loadComponent: () =>
-          import('./features/Home/home').then(m => m.Home)
-      }
-    ]
+        loadComponent: () => import('./features/Home/home').then((m) => m.Home),
+      },
+    ],
   },
   {
     path: '', 
@@ -28,13 +26,12 @@ export const routes: Routes = [
     children: [
       {
         path: 'shopping',
-        loadComponent: () =>
-          import('./features/shopping/shopping').then(m => m.Shopping)
+        loadComponent: () => import('./features/shopping/shopping').then((m) => m.Shopping),
       },
       {
         path: 'favourite',
-        loadComponent: () =>
-          import('./features/favourite/favourite').then(m => m.Favourite)
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/favourite/favourite').then((m) => m.Favourite),
       },
       {
         path: 'product/:id',
@@ -58,21 +55,27 @@ export const routes: Routes = [
       },
       {
         path: 'user-profile',
+        canActivate: [authGuard],
+
         loadComponent: () =>
-          import('./features/user-profile/user-profile').then(m => m.UserProfile),
+          import('./features/user-profile/user-profile').then((m) => m.UserProfile),
         children: [
           { path: '', redirectTo: 'account-details', pathMatch: 'full' },
           {
             path: 'account-details',
+            canActivate: [authGuard],
+
             loadComponent: () =>
-              import('./features/user-profile/components/account-details/account-details')
-                .then(m => m.AccountDetails)
+              import('./features/user-profile/components/account-details/account-details').then(
+                (m) => m.AccountDetails,
+              ),
           },
           {
             path: 'saved-payment',
             loadComponent: () =>
-              import('./features/user-profile/components/saved-payment/saved-payment')
-                .then(m => m.SavedPayment)
+              import('./features/user-profile/components/saved-payment/saved-payment').then(
+                (m) => m.SavedPayment,
+              ),
           },
           {
             path: 'orders',
@@ -91,15 +94,16 @@ export const routes: Routes = [
     children: [
       {
         path: 'login',
-        loadComponent: () =>
-          import('./auth/login/login').then(m => m.Login)
+        canActivate: [isLoggedGuard],
+        loadComponent: () => import('./auth/login/login').then((m) => m.Login),
       },
       {
         path: 'register',
-        loadComponent: () =>
-          import('./auth/register/register').then(m => m.Register)
-      }
-    ]
+        canActivate: [isLoggedGuard],
+
+        loadComponent: () => import('./auth/register/register').then((m) => m.Register),
+      },
+    ],
   },
   { path: '**', redirectTo: 'home' }
 ];
