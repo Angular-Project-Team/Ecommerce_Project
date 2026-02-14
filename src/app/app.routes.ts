@@ -10,7 +10,7 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
   {
-    path: '', // Home routes
+    path: '', 
     loadComponent: () =>
       import('./layouts/home-layout/home-layout').then(m => m.HomeLayout),
     children: [
@@ -22,7 +22,7 @@ export const routes: Routes = [
     ]
   },
   {
-    path: '', // Blank layout routes
+    path: '', 
     loadComponent: () =>
       import('./layouts/blank-layout/blank-layout').then(m => m.BlankLayout),
     children: [
@@ -85,7 +85,7 @@ export const routes: Routes = [
     ]
   },
   {
-    path: '', // Auth routes
+    path: '', 
     loadComponent: () =>
       import('./layouts/auth-layout/auth-layout').then(m => m.AuthLayout),
     children: [
