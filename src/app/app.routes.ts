@@ -9,8 +9,9 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: '', // Home routes
-    loadComponent: () => import('./layouts/home-layout/home-layout').then((m) => m.HomeLayout),
+    path: '', 
+    loadComponent: () =>
+      import('./layouts/home-layout/home-layout').then(m => m.HomeLayout),
     children: [
       {
         path: 'home',
@@ -19,8 +20,9 @@ export const routes: Routes = [
     ],
   },
   {
-    path: '', // Blank layout routes
-    loadComponent: () => import('./layouts/blank-layout/blank-layout').then((m) => m.BlankLayout),
+    path: '', 
+    loadComponent: () =>
+      import('./layouts/blank-layout/blank-layout').then(m => m.BlankLayout),
     children: [
       {
         path: 'shopping',
@@ -86,8 +88,9 @@ export const routes: Routes = [
     ]
   },
   {
-    path: '', // Auth routes
-    loadComponent: () => import('./layouts/auth-layout/auth-layout').then((m) => m.AuthLayout),
+    path: '', 
+    loadComponent: () =>
+      import('./layouts/auth-layout/auth-layout').then(m => m.AuthLayout),
     children: [
       {
         path: 'login',
