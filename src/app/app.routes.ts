@@ -34,22 +34,22 @@ export const routes: Routes = [
       {
         path: 'product/:id',
         loadComponent: () =>
-          import('./features/product-details/product-details').then(m => m.ProductDetails)
+          import('./features/product-details/product-details').then((m) => m.ProductDetails),
       },
       {
         path: 'cart',
-        loadComponent: () =>
-          import('./features/cart/cart').then(m => m.Cart)
+        // canActivate: [authGuard],
+
+        loadComponent: () => import('./features/cart/cart').then((m) => m.Cart),
       },
       {
         path: 'checkout',
-        loadComponent: () =>
-          import('./features/checkout/checkout').then(m => m.Checkout)
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/checkout/checkout').then((m) => m.Checkout),
       },
       {
         path: 'about-us',
-        loadComponent: () =>
-          import('./features/about-us/about-us').then(m => m.AboutUs)
+        loadComponent: () => import('./features/about-us/about-us').then((m) => m.AboutUs),
       },
       {
         path: 'user-profile',
@@ -61,7 +61,6 @@ export const routes: Routes = [
           { path: '', redirectTo: 'account-details', pathMatch: 'full' },
           {
             path: 'account-details',
-            canActivate: [authGuard],
 
             loadComponent: () =>
               import('./features/user-profile/components/account-details/account-details').then(
@@ -78,12 +77,11 @@ export const routes: Routes = [
           {
             path: 'orders',
             loadComponent: () =>
-              import('./features/user-profile/components/orders/orders')
-                .then(m => m.Orders)
-          }
+              import('./features/user-profile/components/orders/orders').then((m) => m.Orders),
+          },
         ],
-      }
-    ]
+      },
+    ],
   },
   {
     path: '', // Auth routes
@@ -102,6 +100,5 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'home' }
+  { path: '**', redirectTo: 'home' },
 ];
-

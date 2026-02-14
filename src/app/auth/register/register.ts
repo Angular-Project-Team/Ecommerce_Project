@@ -12,7 +12,7 @@ import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule, NgClass, RouterLink],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
@@ -45,6 +45,7 @@ export class Register {
   flag: boolean = false;
 
   showPassword: boolean = false;
+  showConfirmPassword = false;
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }

@@ -196,7 +196,7 @@
       "material": "diamond",
       "description": "Secure lever-back earrings in 18k gold with cushion-cut center stones.",
       "productCode": "ER-008",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "catId": 2,
@@ -251,7 +251,7 @@
       "material": "gold",
       "description": "Simple yet elegant thin gold chain perfect for everyday wear or layering.",
       "productCode": "NK-003",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "catId": 3,
@@ -416,7 +416,7 @@
       "material": "silver",
       "description": "Lustrous freshwater pearl bracelet with ornate gold clasp and spacers.",
       "productCode": "BR-008",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "catId": 4,
@@ -590,6 +590,48 @@
       "color": "#D3AF37",
       "quantity": 1,
       "cartId": "cart-1770806946559-mrc642"
+    },
+    {
+      "id": "1965",
+      "productId": 14,
+      "color": "#D3AF37",
+      "quantity": 1,
+      "cartId": "cart-1771096504967-3brxvf"
+    },
+    {
+      "id": "7252",
+      "productId": 10,
+      "color": "#D3AF37",
+      "quantity": 1,
+      "cartId": "cart-1771097008178-p5rpgd"
+    },
+    {
+      "id": "eb7f",
+      "productId": 14,
+      "color": "#d1d5db",
+      "quantity": 1,
+      "cartId": "cart-1771097168294-ifc4s8"
+    },
+    {
+      "id": "8549",
+      "productId": 14,
+      "color": "#f8b996",
+      "quantity": 2,
+      "cartId": "cart-1771097168294-ifc4s8"
+    },
+    {
+      "id": "3c40",
+      "productId": 14,
+      "color": "#D3AF37",
+      "quantity": 1,
+      "cartId": "cart-1771098387081-itz1cy"
+    },
+    {
+      "id": "9358",
+      "productId": 23,
+      "color": "#D3AF37",
+      "quantity": 2,
+      "cartId": "cart-1771098522635-gezvke"
     }
   ],
   "users": [
@@ -700,6 +742,14 @@
         "zipCode": "98101"
       },
       "createdAt": "2024-05-12T11:00:00Z"
+    },
+    {
+      "id": "af6f",
+      "fName": "Omar",
+      "lName": "Osama",
+      "email": "omarosama@gmail.com",
+      "phone": "01014412212",
+      "password": "C0c0nut_oi1"
     }
   ],
   "payments": [
@@ -1727,6 +1777,51 @@
           "color": "#D3AF37",
           "quantity": 1,
           "cartId": "cart-1770914733854-wzd8kw"
+        }
+      ]
+    },
+    {
+      "id": "ord-1771096956085",
+      "userId": 1,
+      "cartId": "cart-1771096941957-mh4ms1",
+      "status": "processing",
+      "items": [
+        {
+          "id": "5ea8",
+          "productId": 10,
+          "color": "#D3AF37",
+          "quantity": 1,
+          "cartId": "cart-1771096941957-mh4ms1"
+        }
+      ]
+    },
+    {
+      "id": "ord-1771096983117",
+      "userId": 1,
+      "cartId": "cart-1771096956227-eltuzc",
+      "status": "processing",
+      "items": [
+        {
+          "id": "94e5",
+          "productId": 10,
+          "color": "#D3AF37",
+          "quantity": 2,
+          "cartId": "cart-1771096956227-eltuzc"
+        }
+      ]
+    },
+    {
+      "id": "ord-1771098363779",
+      "userId": 1,
+      "cartId": "cart-1771098322089-afa3gu",
+      "status": "processing",
+      "items": [
+        {
+          "id": "b7d9",
+          "productId": 14,
+          "color": "#D3AF37",
+          "quantity": 2,
+          "cartId": "cart-1771098322089-afa3gu"
         }
       ]
     }

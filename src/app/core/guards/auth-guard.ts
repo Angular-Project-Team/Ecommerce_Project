@@ -5,7 +5,9 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   if (localStorage.getItem('userToken')) return true;
   else {
+    console.log('test from guard');
+
     return router.parseUrl('/login');
-    return false;
+    // return false;
   }
 };
