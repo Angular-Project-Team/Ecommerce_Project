@@ -57,6 +57,11 @@ export const routes: Routes = [
           import('./features/about-us/about-us').then(m => m.AboutUs)
       },
       {
+        path: 'contact-us',
+        loadComponent: () =>
+          import('./features/contact-us/contact-us').then(m => m.ContactUs)
+      },
+      {
         path: 'user-profile',
         loadComponent: () =>
           import('./features/user-profile/user-profile').then(m => m.UserProfile),

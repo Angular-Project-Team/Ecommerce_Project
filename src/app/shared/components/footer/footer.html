@@ -24,26 +24,27 @@
     </aside>
 
     <nav>
-      <a class="footer-title">HOME</a>
-      <a class="link link-hover">Best Seller</a>
-      <a class="link link-hover">New Collection</a>
-      <a class="link link-hover">Commisions</a>
+      <a class="footer-title" [routerLink]="['/home']">HOME</a>
+    <a class="link link-hover" [routerLink]="['/home']" fragment="best-seller" >Best Seller</a>
+    <a class="link link-hover" [routerLink]="['/home']" fragment="new-collection">New Collection</a>
+    <a class="link link-hover" [routerLink]="['/home']" fragment="commisions">Commisions</a>
+
     </nav>
 
     <nav>
-      <a class="footer-title">SHOPPING</a>
-      <a class="link link-hover">Rings</a>
-      <a class="link link-hover">Earings</a>
-      <a class="link link-hover">Pracelets</a>
-      <a class="link link-hover">Necklace</a>
-      <a class="link link-hover">Watches</a>
+       <a class="footer-title" [routerLink]="['/shopping']">SHOPING</a>
+    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 1 }">Rings</a>
+    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 2 }">Earings</a>
+    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 4 }">Pracelets</a>
+    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 3 }">Necklace</a>
+    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 5 }">Watches</a>
     </nav>
 
     <nav>
-      <h6 class="footer-title">About</h6>
-      <a class="link link-hover">Company</a>
-      <a class="link link-hover">Staff</a>
-      <a class="link link-hover">Privacy Policy</a>
+      <h6 class="footer-title" [routerLink]="['/about-us']">About</h6>
+      <a class="link link-hover" [routerLink]="['/about-us']">Company</a>
+      <a class="link link-hover" [routerLink]="['/about-us']">Staff</a>
+      <a class="link link-hover" [routerLink]="['/about-us']">Privacy Policy</a>
     </nav>
 
   </div>
