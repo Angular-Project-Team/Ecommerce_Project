@@ -1,42 +1,44 @@
-    <div class="pt-20 pb-10">
-        <app-search></app-search>
-    </div>
+<div class="pt-16 pb-8 sm:pt-20 sm:pb-10">
+  <app-search></app-search>
+</div>
 
-    <div class="text-[#747474] pl-30">
-        <div class="breadcrumbs text-sm">
-            <ul>
-                <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
-                <li><a routerLink="/shopping" routerLinkActive="active">Products</a></li>
-                <li *ngIf="categoryName"><a [routerLink]="['/shopping']" [queryParams]="{catId: categoryId}">{{categoryName}}</a></li>
-                <li>{{productName}}</li>
-            </ul>
-        </div>
-    </div>
+<div class="text-[#747474] px-4 sm:px-8 lg:pl-30 lg:pr-10">
+  <div class="breadcrumbs text-sm">
+    <ul>
+      <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+      <li><a routerLink="/shopping" routerLinkActive="active">Products</a></li>
+      <li *ngIf="categoryName"><a [routerLink]="['/shopping']" [queryParams]="{catId: categoryId}">{{categoryName}}</a></li>
+      <li>{{productName}}</li>
+    </ul>
+  </div>
+</div>
 
-    @if(product()){
-    <div class="flex pl-30 pt-10 pb-10 pr-10 space-x-5">
-        <div class="bg-[#EBE7E1] w-100"> 
-            <div class="p-5 flex justify-end">
-                <app-fav-button [myproduct]="product()" (favoriteChange)="onFavoriteChange($event)"></app-fav-button>
-            </div>
-            <img class="m-5 w-full h-full" class="image" [src]="product().image" alt="{{product().name}}">
-        </div>
-        
-        <div class="p-10">
-        <p class="text-xl font-bold pb-5">{{product().name}}</p>
-        <p class="text-lg font-semibold">{{product().price | currency}}</p>
-        <div class="pt-5"><app-rating></app-rating></div>
-        <div class="pt-5"><app-color (colorSelected)="onColorSelected($event)"></app-color></div>
-        <div> <p class="text-lg font-semibold pb-2">Quantity:</p></div>
-        <div class="flex row justify-center align-middle space-x-5">
-            <app-quantity (quantityChanged)="onQuantityChanged($event)"></app-quantity>
-            <app-cart-btn [productId]="product().id" [selectedColor]="selectedColor" [quantity]="quantity" (addToCartClicked)="handleAddToCart($event)"></app-cart-btn>
-        </div>
-     </div>
+@if(product()){
+<div class="flex flex-col lg:flex-row px-4 sm:px-8 lg:pl-30 lg:pr-10 pt-6 sm:pt-10 pb-10 gap-5">
+  <div class="bg-[#EBE7E1] w-full lg:w-100">
+    <div class="p-5 flex justify-end">
+      <app-fav-button [myproduct]="product()" (favoriteChange)="onFavoriteChange($event)"></app-fav-button>
     </div>
-    }
+    <img class="m-5 w-[calc(100%-2.5rem)] h-auto object-contain" [src]="product().image" alt="{{product().name}}">
+  </div>
 
-    <div> <app-details></app-details></div>
-    <div class="pt-20 pb-20"><app-review-card></app-review-card></div>
-    <div id="related"><app-related-products></app-related-products></div>
-    <div class="pb-5"><app-review-form></app-review-form></div>
+  <div class="p-4 sm:p-8 lg:p-10 w-full">
+    <p class="text-xl font-bold pb-5">{{product().name}}</p>
+    <p class="text-lg font-semibold">{{product().price | currency}}</p>
+    <div class="pt-5"><app-rating></app-rating></div>
+    <div class="pt-5"><app-color (colorSelected)="onColorSelected($event)"></app-color></div>
+    <div><p class="text-lg font-semibold pb-2">Quantity:</p></div>
+    <div class="flex flex-row flex-wrap items-start justify-start gap-4">
+      <app-quantity (quantityChanged)="onQuantityChanged($event)"></app-quantity>
+      <app-cart-btn [productId]="product().id" [selectedColor]="selectedColor" [quantity]="quantity" (addToCartClicked)="handleAddToCart($event)"></app-cart-btn>
+    </div>
+  </div>
+</div>
+}
+
+<div><app-details></app-details></div>
+<div class="pt-12 pb-12 sm:pt-20 sm:pb-20"><app-review-card></app-review-card></div>
+<div id="related"><app-related-products></app-related-products></div>
+<div class="pb-5"><app-review-form></app-review-form></div>
+
+
