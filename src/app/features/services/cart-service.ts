@@ -3,13 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { map, switchMap, tap } from 'rxjs/operators';
 import { forkJoin, of } from 'rxjs';
 import { CartItem } from '../../shared/models/cartItem';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CartService {
 
-  private readonly base_URL = "http://localhost:3000/cart";
+  private readonly base_URL = `${environment.apiUrl}/cart`;
   cartCount = signal(0);
   private readonly cartIdKey = 'cartId';
 
