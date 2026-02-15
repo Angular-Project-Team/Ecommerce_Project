@@ -1,0 +1,8 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacks]
+buildCmd = "npm install --include=dev"
+
+[deploy]
+startCommand = "node server.js"
