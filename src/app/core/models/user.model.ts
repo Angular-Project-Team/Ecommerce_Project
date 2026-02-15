@@ -8,6 +8,7 @@ export interface User {
   avatarUrl: string;
   address: UserAddress;
   createdAt: string;
+  role: UserRole;
 }
 
 export interface UserAddress {
@@ -15,6 +16,13 @@ export interface UserAddress {
   streetAddress: string;
   fullAddress: string;
   zipCode: string;
+}
+
+export enum UserRole {
+  SUPER_ADMIN = 'super-admin',
+  MANAGER = 'manager',
+  VIEWER = 'viewer',
+  USER = 'user'
 }
 
 export interface Payment {
@@ -40,7 +48,7 @@ export interface CheckoutPayment {
   paypalEmail?: string;
 }
 
-export interface CartItem {
+export interface OrderItem {
   productId: string;
   productName: string;
   productImage: string;
@@ -62,15 +70,15 @@ export interface OrderTimelineStep {
 export interface Order {
   id: string;
   userId: string;
-  items: CartItem[];
+  items: OrderItem[];
   subtotal: number;
   tax: number;
   total: number;
-  paymentMethod: PaymentMethodType;
+  paymentMethod?: PaymentMethodType;
   status: OrderStatus;
-  shippingAddress: UserAddress;
+  shippingAddress?: UserAddress;
   createdAt: string;
-  estimatedDeliveryDate: string;
+  estimatedDeliveryDate?: string;
   deliveredDate?: string;
   cancelledAt?: string;
 }

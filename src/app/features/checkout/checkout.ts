@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy, computed, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, computed, signal, inject } from '@angular/core';
 import { CartService } from '../services/cart-service';
 import { ProductService } from '../services/product-service';
 import { CartItem } from '../../shared/models/cartItem';
@@ -9,7 +9,8 @@ import { RelatedProducts } from '../../shared/components/related-products/relate
 import { Router } from '@angular/router';
 import { Popup } from './components/popup/popup';
 import { OrderService } from '../services/order-service';
-import { OrderType } from '../../shared/models/orderType';
+import { Order, OrderItem } from '../../core/models/user.model';
+import { AuthService } from '../../auth/services/authService';
 import { switchMap } from 'rxjs/operators';
 
 
@@ -40,6 +41,8 @@ export class Checkout implements OnInit, OnDestroy {
 
   total = computed(() => this.subtotal() + this.shipping());
 
+  private authService = inject(AuthService);
+
   constructor(
     private cartService: CartService,
     private productService: ProductService,
@@ -69,7 +72,7 @@ export class Checkout implements OnInit, OnDestroy {
   }
 
   private buildViewItem(item: CartItem): CartViewItem | null {
-    const product = this.products().find((p) => Number(p.id) === item.productId);
+    const product = this.products().find((p) => p.id === item.productId);
     if (!product) return null;
 
     const price = Number(product.price) || 0;
@@ -99,12 +102,24 @@ export class Checkout implements OnInit, OnDestroy {
   confirmOrder() {
     if (!this.items().length) return;
 
-    const order: OrderType = {
+    const orderItems: OrderItem[] = this.items().map(item => ({
+      productId: item.productId,
+      productName: item.name,
+      productImage: item.image,
+      price: item.price,
+      quantity: item.quantity,
+      total: item.lineTotal
+    }));
+
+    const order: Order = {
       id: `ord-${Date.now()}`,
-      userId: 1,
-      cartId: this.cartService.getCartId(),
+      userId: this.authService.getUserId(),
+      items: orderItems,
+      subtotal: this.subtotal(),
+      tax: +(this.subtotal() * 0.1).toFixed(2),
+      total: this.total(),
       status: 'processing',
-      items: this.cartItems()
+      createdAt: new Date().toISOString()
     };
 
     this.orderService.createOrder(order).pipe(

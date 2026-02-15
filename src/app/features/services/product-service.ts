@@ -13,16 +13,16 @@ export class ProductService {
   allProducts() {
     return this.http.get<ProductType[]>(this.base_URL);
   }
-  productbyId(id: number) {
+  productbyId(id: string) {
     return this.http.get<ProductType>(`${this.base_URL}/${id}`);
   }
-  updateProduct(id: number, newProduct: ProductType) {
+  updateProduct(id: string, newProduct: ProductType) {
     return this.http.put(`${this.base_URL}/${id}`, newProduct);
   }
   createProduct(newProduct: ProductType) {
     return this.http.post(this.base_URL, newProduct);
   }
-  deleteProduct(id: number) {
+  deleteProduct(id: string) {
     return this.http.delete(`${this.base_URL}/${id}`);
   }
 

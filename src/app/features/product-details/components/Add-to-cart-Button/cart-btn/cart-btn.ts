@@ -8,14 +8,14 @@ import { Input, Output, EventEmitter } from '@angular/core';
   styleUrl: './cart-btn.css',
 })
 export class CartBtn {
-  @Input() productId!: number;
+  @Input() productId!: string;
   @Input() selectedColor!: string;
   @Input() quantity!: number;
 
-  @Output() addToCartClicked = new EventEmitter<{productId:number,color:string,quantity:number}>();
+  @Output() addToCartClicked = new EventEmitter<{ productId: string, color: string, quantity: number }>();
 
   addToCart() {
-    if (!this.selectedColor) return; 
+    if (!this.selectedColor) return;
     this.addToCartClicked.emit({
       productId: this.productId,
       color: this.selectedColor,

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { OrderService } from '../../../../core/services/order-service';
 import { Order } from '../../../../core/models/user.model';
 import { OrderItem } from './components/order-item/order-item';
+import { AuthService } from '../../../../auth/services/authService';
 
 @Component({
   standalone: true,
@@ -13,11 +14,12 @@ import { OrderItem } from './components/order-item/order-item';
 })
 export class Orders implements OnInit {
   private orderService = inject(OrderService);
+  private authService = inject(AuthService);
 
   orders = signal<Order[]>([]);
   loading = signal<boolean>(true);
 
-  private userId = '1';
+  private userId = this.authService.getUserId();
 
   ngOnInit(): void {
     this.loadOrders();

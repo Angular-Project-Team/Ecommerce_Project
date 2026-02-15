@@ -13,7 +13,7 @@ export class CartService {
   cartCount = signal(0);
   private readonly cartIdKey = 'cartId';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   private generateCartId() {
     return `cart-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -66,13 +66,12 @@ export class CartService {
   }
 
   addToCart(item: CartItem) {
-    const normalizedId = Number(item.productId);
     const cartId = this.getCartId();
-    const normalizedItem: CartItem = { ...item, cartId, productId: normalizedId };
+    const normalizedItem: CartItem = { ...item, cartId };
 
     return this.getCart().pipe(
       switchMap((items) => {
-        const existingItem = items.find(p => p.productId === normalizedId && p.color === normalizedItem.color);
+        const existingItem = items.find(p => p.productId === item.productId && p.color === normalizedItem.color);
 
         if (existingItem && existingItem.id != null) {
           const updated: CartItem = {
@@ -88,12 +87,11 @@ export class CartService {
     );
   }
 
-  updateQuantity(productId: number, color: string, quantity: number) {
-    const normalizedId = Number(productId);
+  updateQuantity(productId: string, color: string, quantity: number) {
     return this.getCart().pipe(
       switchMap((items) => {
         const existingItem = items.find(
-          p => p.productId === normalizedId && p.color === color
+          p => p.productId === productId && p.color === color
         );
 
         if (!existingItem || existingItem.id == null) return of(null);
@@ -112,12 +110,11 @@ export class CartService {
     );
   }
 
-  removeItem(productId: number, color: string) {
-    const normalizedId = Number(productId);
+  removeItem(productId: string, color: string) {
     return this.getCart().pipe(
       switchMap((items) => {
         const existingItem = items.find(
-          p => p.productId === normalizedId && p.color === color
+          p => p.productId === productId && p.color === color
         );
         if (!existingItem || existingItem.id == null) return of(null);
         return this.http.delete(`${this.base_URL}/${existingItem.id}`);

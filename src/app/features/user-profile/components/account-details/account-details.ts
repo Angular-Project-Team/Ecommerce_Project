@@ -5,6 +5,7 @@ import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons';
 import { Router } from '@angular/router';
 import { User } from '../../../../core/models/user.model';
 import { inject, signal } from '@angular/core';
+import { AuthService } from '../../../../auth/services/authService';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 
 @Component({
@@ -27,7 +28,8 @@ export class AccountDetails {
   passwordError = signal<string | null>(null);
 
   userService: UserService = inject(UserService);
-  userId: number = 1;
+  private authService = inject(AuthService);
+  userId = this.authService.getUserId();
   user = signal<User | null>(null);
   router: Router = inject(Router);
 
@@ -131,7 +133,7 @@ export class AccountDetails {
   getPasswordStrength(): { label: string; color: string; width: string } {
     const password = this.userPasswordForm.get('newPassword')?.value || '';
     if (password.length === 0) return { label: '', color: '', width: '0%' };
-    
+
     let strength = 0;
     if (password.length >= 8) strength++;
     if (/[a-z]/.test(password)) strength++;
@@ -145,8 +147,8 @@ export class AccountDetails {
   }
 
   hasPasswordMismatch(): boolean {
-    return this.userPasswordForm.hasError('passwordMismatch') && 
-           this.userPasswordForm.get('confirmPassword')?.touched === true;
+    return this.userPasswordForm.hasError('passwordMismatch') &&
+      this.userPasswordForm.get('confirmPassword')?.touched === true;
   }
 
   updateUserDetails() {

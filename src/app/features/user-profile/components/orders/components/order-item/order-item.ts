@@ -118,7 +118,7 @@ export class OrderItem {
         if (this.isCancelled) return 'Order Cancelled';
         if (this.isDelivered)
             return `Delivered on ${new Date(this.order.deliveredDate!).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-        return `Estimated Delivery on ${new Date(this.order.estimatedDeliveryDate).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        return `Estimated Delivery on ${new Date(this.order.estimatedDeliveryDate!).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}`;
     }
 
     onCancel(): void {
