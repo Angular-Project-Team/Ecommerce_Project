@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CategoryType } from '../shopping/models/catType';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CategoriesService {
-  private readonly base_URL = "http://localhost:3000/categories"
+  private readonly base_URL = `${environment.apiUrl}/categories`;
   constructor(private http: HttpClient) { }
 
   allCategories() {

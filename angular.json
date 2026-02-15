@@ -31,6 +31,9 @@
           },
           "configurations": {
             "production": {
+              "define": {
+                "API_URL": "'https://your-api.onrender.com'"
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -46,6 +49,9 @@
               "outputHashing": "all"
             },
             "development": {
+              "define": {
+                "API_URL": "'http://localhost:3000'"
+              },
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

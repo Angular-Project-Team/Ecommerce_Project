@@ -1,14 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Payment } from '../models/user.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class SavedPaymentService {
-  constructor(private http:HttpClient) {}
+    constructor(private http: HttpClient) { }
 
-  private BASE_URL:string = 'http://localhost:3000/payments';
+    private BASE_URL: string = `${environment.apiUrl}/payments`;
 
     getSavedPayments(userId: string) {
         return this.http.get(`${this.BASE_URL}?userId=${userId}`);

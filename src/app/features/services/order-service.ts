@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Order } from '../../core/models/user.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OrderService {
-  private readonly base_URL = 'http://localhost:3000/orders';
+  private readonly base_URL = `${environment.apiUrl}/orders`;
 
   constructor(private http: HttpClient) { }
 
