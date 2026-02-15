@@ -20,7 +20,7 @@
       "material": "gold",
       "description": "Antique-inspired gold ring with intricate floral engravings and ornate detailing.",
       "productCode": "RG-002",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 1,
@@ -196,7 +196,7 @@
       "material": "diamond",
       "description": "Secure lever-back earrings in 18k gold with cushion-cut center stones.",
       "productCode": "ER-008",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 2,
@@ -229,7 +229,7 @@
       "material": "gold",
       "description": "Multi-strand necklace set with varying chain lengths for a trendy layered look.",
       "productCode": "NK-001",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "catId": 3,
@@ -240,7 +240,7 @@
       "material": "silver",
       "description": "Bold collar necklace featuring an array of colorful gemstones in ornate settings.",
       "productCode": "NK-002",
-      "isFavorite": false
+      "isFavorite": true
     },
     {
       "catId": 3,
@@ -251,7 +251,7 @@
       "material": "gold",
       "description": "Simple yet elegant thin gold chain perfect for everyday wear or layering.",
       "productCode": "NK-003",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 3,
@@ -632,6 +632,13 @@
       "color": "#D3AF37",
       "quantity": 2,
       "cartId": "cart-1771098522635-gezvke"
+    },
+    {
+      "id": "97e4",
+      "productId": 50,
+      "color": "#f8b996",
+      "quantity": 4,
+      "cartId": "cart-1771151067875-opucdq"
     }
   ],
   "users": [
@@ -870,14 +877,15 @@
       "tax": 189.9,
       "total": 2088.9,
       "paymentMethod": "paypal",
-      "status": "pen",
+      "status": "cancelled",
       "shippingAddress": {
         "city": "New York",
         "streetAddress": "123 Diamond Street",
         "fullAddress": "123 Diamond Street, Luxe City, Jewelania",
         "zipCode": "10001"
       },
-      "createdAt": "2025-01-20T10:15:00Z"
+      "createdAt": "2025-01-20T10:15:00Z",
+      "cancelledAt": "2026-02-15T11:45:57.813Z"
     },
     {
       "id": "ord3",
@@ -909,7 +917,8 @@
       "id": "ord-001",
       "userId": 1,
       "cartId": null,
-      "status": "shipping"
+      "status": "cancelled",
+      "cancelledAt": "2026-02-15T11:46:01.631Z"
     },
     {
       "id": "ord-002",
@@ -962,7 +971,7 @@
       "id": "ord-1770680925793",
       "userId": 1,
       "cartId": "cart-1770680809097-xks2a2",
-      "status": "processing",
+      "status": "cancelled",
       "items": [
         {
           "id": "7743",
@@ -971,7 +980,8 @@
           "quantity": 2,
           "cartId": "cart-1770680809097-xks2a2"
         }
-      ]
+      ],
+      "cancelledAt": "2026-02-15T11:46:04.118Z"
     },
     {
       "id": "ord-1770681085518",
@@ -1845,6 +1855,35 @@
           "color": "#f8b996",
           "quantity": 8,
           "cartId": "cart-1771019884215-m3351f"
+        }
+      ]
+    },
+    {
+      "id": "ord-1771156210398",
+      "userId": 1,
+      "cartId": "cart-1771156109719-ltwecw",
+      "status": "processing",
+      "items": [
+        {
+          "id": "2637",
+          "productId": 14,
+          "color": "#d1d5db",
+          "quantity": 3,
+          "cartId": "cart-1771156109719-ltwecw"
+        },
+        {
+          "id": "6086",
+          "productId": 21,
+          "color": "#D3AF37",
+          "quantity": 1,
+          "cartId": "cart-1771156109719-ltwecw"
+        },
+        {
+          "id": "9de5",
+          "productId": 23,
+          "color": "#d1d5db",
+          "quantity": 1,
+          "cartId": "cart-1771156109719-ltwecw"
         }
       ]
     }
