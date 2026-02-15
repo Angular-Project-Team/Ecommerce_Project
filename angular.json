@@ -32,7 +32,7 @@
           "configurations": {
             "production": {
               "define": {
-                "API_URL": "'https://your-api.onrender.com'"
+                "API_URL": "'https://ecommerceproject-production-ee82.up.railway.app'"
               },
               "budgets": [
                 {
