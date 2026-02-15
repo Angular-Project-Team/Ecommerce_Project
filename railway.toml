@@ -2,7 +2,13 @@
 builder = "nixpacks"
 
 [build.nixpacks]
-buildCmd = "npm install --include=dev"
+buildCmd = "npm install"
+
+[build.nixpacks.aptPkgs]
 
 [deploy]
 startCommand = "node server.js"
+
+[variables]
+NODE_ENV = "production"
+NPM_CONFIG_PRODUCTION = "false"
