@@ -1,7 +1,7 @@
 <div class="navbar bg-[#074D4D] shadow-none absolute top-0 left-0 w-full z-50">
   <!-- Desktop menu - left side -->
-  <div class="navbar-start hidden lg:flex">
-    <ul class="menu menu-horizontal px-1 text-white ml-28 gap-9 text-lg font-[Vultura]">
+  <div class="navbar-start hidden lg:flex lg:flex-1 lg:justify-start">
+    <ul class="menu menu-horizontal px-1 text-white ml-24 gap-9 text-lg font-[Vultura]">
       <li><a [routerLink]="['/home']" routerLinkActive="router-link-active">Home</a></li>
       <li><a [routerLink]="['/shopping']" routerLinkActive="router-link-active">Shopping</a></li>
       <li><a [routerLink]="['/about-us']" routerLinkActive="router-link-active">About</a></li>
@@ -10,7 +10,7 @@
   </div>
 
   <!-- Mobile burger - left side on mobile -->
-  <div class="navbar-start lg:hidden">
+  <div class="navbar-start lg:hidden ">
     <div class="dropdown">
       <div tabindex="0" role="button" class="btn btn-ghost">
         <svg
@@ -70,39 +70,16 @@
   </div>
 
   <!-- Logo - center -->
-  <div class="navbar-center">
-    <div>
-      <svg
-        class="w-[50px] h-[50px] lg:w-[70px] lg:h-[70px]"
-        viewBox="0 0 76 76"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-      >
-        <rect width="76" height="76" fill="url(#pattern0_1_1968)" />
-        <defs>
-          <pattern
-            id="pattern0_1_1968"
-            patternContentUnits="objectBoundingBox"
-            width="1"
-            height="1"
-          >
-            <use xlink:href="#image0_1_1968" transform="scale(0.00199203)" />
-          </pattern>
-          <image
-            id="image0_1_1968"
-            width="502"
-            height="502"
-            preserveAspectRatio="none"
-            xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfYAAAH2CAMAAAC1NV6OAAAAP1BMVEVMaXH////////////////////////////////////////////////////////////////////////////////u4+wCAAAAFHRSTlMAoNDgEPAgwIBAYDCQULBw3Ij477nJBQMAAAAJcEhZcwAALiMAAC4jAXilP3YAACAASURBVHic7Z3pmuKwrkUZMkPg3Hvq/Z/1fMXQRcCStwc5UvD+012QeGFbk+WdbY3jOM7Dp66//3Aq/Wqj40nKqzPOlFLzS7rvDz+Ajn1/GYZpHEs82IA8kbiKvGpRnebh0scO27HfD9MoORcq9uw6Tedo4Esd+/NVhn7FnlXj0LfZR6ffD7nhV+zZdLpmmuRu9ecp3zBV7Hk0n48lBuqwv2YZq4o9g+Z9/pWdUX+eUtf8ij1VY1nmD7WXpGlfsSepG4qs7YT6IXbgnuGaSy9ggvJq+/78+Haj4Zr5UnjIHIpH/0+n8Tr08j/fYz8IuaMl1aw60RfqrzlGc7zuoXBihNrLMDZ20NLq9kWAwjqe5yzvNQ65vdB2n2yAatEo6qFHqr1MeWbUeM4264/n4lkmMc0aod91GPIMc3fNQH5LzHeTmi3dreN+zjLpu3Oajd/n2XV0SDv0uy5ZbLwm4WUvG5roidD7/s9lvWvf91Ke0+GcIxhyjZvxhy2lVMeo/e6ePGfHoRvH32qMqBFm1O7TbbwmJjQxpH6rIoVb74f9EFYu1fzGTfJGzQ7Jy/019CvbDa3vXdiv/nCeol++GYescZNUl34K/LrtUG8CgjO/EakM35i3YKM/z/ysH6/0vwVxP24iGnfTAAPorzl/66frJeeS3++H+SNGehqne0CeeY4A7ttZ4VHzPZfDvFRm9D8Pj+Ku1zfjHuIMf/ZWTHjQkhONSI2DVI7kRewToN+/ERse29QLRCG7STrJy379CfuMXnoYygjZ1Nt9qe1MtnaL/27Mpt3Exj4Cm3o/FX0kOfIt/8UN8r3nUsMgqM6/qbfnFTLJs0ym37c+A1Zda993a/xFhoeyE/3l2SYBC8+HvfN/hH17bvau75dVXZVT9sXea435TUrrRTT+SOx+9VdMyYq65MU++z7hUubFxeS139eHflPW0i6/7+UbFdtlFSffxqkE+i5vIacfu+e7PK6AbnlNOUXQdznB++0xT2R+X+R9ZeRz1ZVB3+UD78fuseXX8mvS1Xic015noiELeMD74qeEWTves6sf9dosQGgpA3b213Us8Z4S4nf1dlAdg4qr8wvDzpZXGd3aO37cevVr2JQWwAGwj9zfM9U5isUPmuL1/U8+y4QX8IYN9wEW6ys8afWzkRxDykqPYOP+3mAa5sTaqEdDP2S86i8GO2c4Fni5zOIrwa1M9buibfpE7IcSL5dT/AJvaarfFXl+CXlPxniwVk7FO+sXi1tW1A6PYGdcXGPpt5mbG63RgGOMSY84qAx2WyUW7AAdzFYEjuELPfKxjBFkCTt/nHNvuDSsCbbskE9l4jWGsPOboN+M0k2hDQeRz9wEdnYltH+Wi7Vavhc7WzVw2MC5zTCLHvnEDWBnjTnLlSJ/CulEAZVEmcfOx2hsZpMcwusvoHCLdewNt/5Z9dZdgk+mfwN2Nre+pdYruGH3BdhP3FBsqPXKTezLfhN2diC2YMIvhXHfPHbWXd8edW+52Hdg37y7/inWgA3BZhc7S91yFJ4TwH3b2HnqCh5QRn7um8b+pdQBu27L2L+Wup/7hrGz1DfSW4uUp8XYdrF/oQ3/Kj5OC53/sIj9y6l7Ci+gAmGD2L+eOt90aKPY2WN728q+kOLcuG1iZw3ZL6HOjsImsfPuy5ZuruJF73RbxN6x1DdUVeEVub1DC54t7Hxocgv9cWGRHYOhDzCFnaduvXdioChy0KeYws7WEX6H6/YiYjSgv7WEna2M/hoj/p+IZR76W0PYM8QktyX3gECvaAc7G6bZ1K2UsJynIqE/NoOd6BD0ioZsA/ryPAxwdnGT+vI8zBadM0DfXmKRVCVjVvVc+xhdFGdWh0Le2263+x/3TrgqFo5GswAAAABJRU5ErkJggg=="
-          />
-        </defs>
-      </svg>
-    </div>
+  <div class="navbar-center ">
+
+      <div>
+        <img src="/images/logo/Hlogo.png" alt="Logo" class="w-15 h-15" />
+      </div>
+
   </div>
 
   <!-- Icons - right side, desktop only -->
-  <div class="navbar-end">
+  <div class="navbar-end ">
     <div class="hidden lg:block">
       <ul class="flex">
         <li class="m-3">

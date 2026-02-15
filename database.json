@@ -152,7 +152,7 @@
       "material": "gold",
       "description": "Medium-sized gold hoops adorned with colorful gemstones for everyday elegance.",
       "productCode": "ER-004",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 2,
@@ -317,7 +317,7 @@
       "material": "gold",
       "description": "Center diamond surrounded by halo of smaller stones on white gold chain.",
       "productCode": "NK-009",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 3,
@@ -416,7 +416,7 @@
       "material": "silver",
       "description": "Lustrous freshwater pearl bracelet with ornate gold clasp and spacers.",
       "productCode": "BR-008",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 4,
@@ -471,7 +471,7 @@
       "material": "gold",
       "description": "Premium Swiss-made automatic watch with exhibition caseback and sapphire crystal.",
       "productCode": "WT-003",
-      "isFavorite": true
+      "isFavorite": false
     },
     {
       "catId": 5,
@@ -750,6 +750,14 @@
       "email": "omarosama@gmail.com",
       "phone": "01014412212",
       "password": "C0c0nut_oi1"
+    },
+    {
+      "id": "a6fc",
+      "fName": "Rodan",
+      "lName": "Mohamed",
+      "email": "rodan@gmail.com",
+      "phone": "01012345678",
+      "password": "123456"
     }
   ],
   "payments": [
@@ -1822,6 +1830,21 @@
           "color": "#D3AF37",
           "quantity": 2,
           "cartId": "cart-1771098322089-afa3gu"
+        }
+      ]
+    },
+    {
+      "id": "ord-1771151067841",
+      "userId": 1,
+      "cartId": "cart-1771019884215-m3351f",
+      "status": "processing",
+      "items": [
+        {
+          "id": "cdb1",
+          "productId": 29,
+          "color": "#f8b996",
+          "quantity": 8,
+          "cartId": "cart-1771019884215-m3351f"
         }
       ]
     }
