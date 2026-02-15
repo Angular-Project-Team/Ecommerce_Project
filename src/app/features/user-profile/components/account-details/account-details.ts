@@ -133,7 +133,7 @@ export class AccountDetails {
   getPasswordStrength(): { label: string; color: string; width: string } {
     const password = this.userPasswordForm.get('newPassword')?.value || '';
     if (password.length === 0) return { label: '', color: '', width: '0%' };
-    
+
     let strength = 0;
     if (password.length >= 8) strength++;
     if (/[a-z]/.test(password)) strength++;
@@ -147,8 +147,8 @@ export class AccountDetails {
   }
 
   hasPasswordMismatch(): boolean {
-    return this.userPasswordForm.hasError('passwordMismatch') && 
-           this.userPasswordForm.get('confirmPassword')?.touched === true;
+    return this.userPasswordForm.hasError('passwordMismatch') &&
+      this.userPasswordForm.get('confirmPassword')?.touched === true;
   }
 
   updateUserDetails() {
