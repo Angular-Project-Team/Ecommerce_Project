@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { OrderType } from '../../shared/models/orderType';
+import { Order } from '../../core/models/user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -8,9 +8,9 @@ import { OrderType } from '../../shared/models/orderType';
 export class OrderService {
   private readonly base_URL = 'http://localhost:3000/orders';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  createOrder(order: OrderType) {
-    return this.http.post<OrderType>(this.base_URL, order);
+  createOrder(order: Order) {
+    return this.http.post<Order>(this.base_URL, order);
   }
 }

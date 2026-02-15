@@ -21,9 +21,7 @@ export class UserProfile implements OnInit {
   router: Router = inject(Router);
   private readonly authService = inject(AuthService);
 
-  token = localStorage.getItem('userToken');
-  userId = this.authService.getUserIdFromToken(this.token!);
-  id: number = 1;
+  userId = this.authService.getUserId();
   user = signal<User | null>(null);
 
   logout() {
@@ -35,25 +33,8 @@ export class UserProfile implements OnInit {
   }
 
   ngOnInit(): void {
-    this.userService.getUserById(this.id).subscribe({
-      next: (user) => {
-        this.user.set(user as User);
-      },
-      error: (err) => {
-        console.error('Error fetching user:', err);
-      },
-    });
-
-    const token = localStorage.getItem('userToken');
-
-    if (token) {
-      const userId = this.authService.getUserIdFromToken(token);
-
-      if (userId) {
-        this.loadUserData(userId);
-      } else {
-        this.logout();
-      }
+    if (this.userId) {
+      this.loadUserData(this.userId);
     } else {
       this.logout();
     }

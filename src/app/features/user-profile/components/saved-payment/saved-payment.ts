@@ -4,6 +4,7 @@ import { faCcVisa, faCcMastercard, faCcAmex } from '@fortawesome/free-brands-svg
 import { faPlus, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { SavedPaymentService } from '../../../../core/services/saved-payment-sevice';
 import { Payment } from '../../../../core/models/user.model';
+import { AuthService } from '../../../../auth/services/authService';
 import { PaymentItem } from './components/payment-item/payment-item';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -34,8 +35,9 @@ export class SavedPayment {
   faTriangleExclamation = faTriangleExclamation;
 
   savedPaymentService = inject(SavedPaymentService);
+  private authService = inject(AuthService);
 
-  userId = '1';
+  userId = this.authService.getUserId();
   payments = signal<Payment[]>([]);
 
   showForm = signal(false);

@@ -14,7 +14,7 @@ export class Category {
 
   goToCategory() {
     this.router.navigate(['/shopping'] , {
-      queryParams: { catId: this.mycategory.catId },
+      queryParams: { catId: this.mycategory.id },
        fragment: 'filter'
     });
   }

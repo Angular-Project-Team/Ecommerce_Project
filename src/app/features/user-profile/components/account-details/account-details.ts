@@ -5,6 +5,7 @@ import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons';
 import { Router } from '@angular/router';
 import { User } from '../../../../core/models/user.model';
 import { inject, signal } from '@angular/core';
+import { AuthService } from '../../../../auth/services/authService';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 
 @Component({
@@ -27,7 +28,8 @@ export class AccountDetails {
   passwordError = signal<string | null>(null);
 
   userService: UserService = inject(UserService);
-  userId: number = 1;
+  private authService = inject(AuthService);
+  userId = this.authService.getUserId();
   user = signal<User | null>(null);
   router: Router = inject(Router);
 

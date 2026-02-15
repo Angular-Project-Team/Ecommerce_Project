@@ -34,4 +34,10 @@ export class AuthService {
       return '';
     }
   }
+
+  getUserId(): string {
+    const token = localStorage.getItem('userToken');
+    if (!token) return '';
+    return this.getUserIdFromToken(token);
+  }
 }
