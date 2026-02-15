@@ -1,6 +1,5 @@
-export type CategoryType={
-  catId:number,
-  name:string,
-  image:string
-
+export type CategoryType = {
+  id: string,
+  name: string,
+  image: string
 }

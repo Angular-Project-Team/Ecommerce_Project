@@ -1,7 +1,5 @@
 <footer class="w-full bg-[#074D4D] text-white text-lg font-[Montserrat]">
-
   <div class="footer sm:footer-horizontal p-10">
-
     <aside>
       <p class="text-6xl font-bold mb-5">CLIO</p>
 
@@ -17,27 +15,56 @@
 
       <div class="flex">
         <!-- icon -->
-        <a class="link link-hover">
-          123 Diamond Street, Luxe City, Jewelania
-        </a>
+        <a class="link link-hover"> 123 Diamond Street, Luxe City, Jewelania </a>
       </div>
     </aside>
 
     <nav>
       <a class="footer-title" [routerLink]="['/home']">HOME</a>
-    <a class="link link-hover" [routerLink]="['/home']" fragment="best-seller" >Best Seller</a>
-    <a class="link link-hover" [routerLink]="['/home']" fragment="new-collection">New Collection</a>
-    <a class="link link-hover" [routerLink]="['/home']" fragment="commisions">Commisions</a>
-
+      <a class="link link-hover" [routerLink]="['/home']" fragment="best-seller">Best Seller</a>
+      <a class="link link-hover" [routerLink]="['/home']" fragment="new-collection"
+        >New Collection</a
+      >
+      <a class="link link-hover" [routerLink]="['/home']" fragment="commisions">Commisions</a>
     </nav>
 
     <nav>
-       <a class="footer-title" [routerLink]="['/shopping']">SHOPING</a>
-    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 1 }">Rings</a>
-    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 2 }">Earings</a>
-    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 4 }">Pracelets</a>
-    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 3 }">Necklace</a>
-    <a class="link link-hover" [routerLink]="['/shopping']" fragment="filter" [queryParams]="{ catId: 5 }">Watches</a>
+      <a class="footer-title" [routerLink]="['/shopping']">SHOPING</a>
+      <a
+        class="link link-hover"
+        [routerLink]="['/shopping']"
+        fragment="filter"
+        [queryParams]="{ catId: 'ct1' }"
+        >Rings</a
+      >
+      <a
+        class="link link-hover"
+        [routerLink]="['/shopping']"
+        fragment="filter"
+        [queryParams]="{ catId: 'ct2' }"
+        >Earings</a
+      >
+      <a
+        class="link link-hover"
+        [routerLink]="['/shopping']"
+        fragment="filter"
+        [queryParams]="{ catId: 'ct4' }"
+        >Pracelets</a
+      >
+      <a
+        class="link link-hover"
+        [routerLink]="['/shopping']"
+        fragment="filter"
+        [queryParams]="{ catId: 'ct3' }"
+        >Necklace</a
+      >
+      <a
+        class="link link-hover"
+        [routerLink]="['/shopping']"
+        fragment="filter"
+        [queryParams]="{ catId: 'ct5' }"
+        >Watches</a
+      >
     </nav>
 
     <nav>
@@ -46,12 +73,10 @@
       <a class="link link-hover" [routerLink]="['/about-us']">Staff</a>
       <a class="link link-hover" [routerLink]="['/about-us']">Privacy Policy</a>
     </nav>
-
   </div>
 
   <!-- copyright -->
   <div class="text-center py-4">
     <p>© All copy rights reserved for Clio Company</p>
   </div>
-
 </footer>

@@ -10,12 +10,12 @@ import { Product } from '../../../shared/components/product/product';
   styleUrl: './products.css',
 })
 export class Products implements OnChanges {
-  constructor(private productServices: ProductService) {}
+  constructor(private productServices: ProductService) { }
 
   products = signal([] as ProductType[]);
   filteredProducts = signal([] as ProductType[]);
 
-  @Input() recieveCatId: number = 0;
+  @Input() recieveCatId: string = '';
   @Input() selectedMaterial: string = '';
   @Input() selectedPrice: string = '';
   @Input() searchTerm: string = '';
@@ -32,7 +32,7 @@ export class Products implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
 
-     console.log('Products ngOnChanges triggered:', changes);
+    console.log('Products ngOnChanges triggered:', changes);
     if (changes['searchTerm']) {
       console.log('Search term changed to:', this.searchTerm);
     }
@@ -44,9 +44,9 @@ export class Products implements OnChanges {
   filterProducts() {
     let result = this.products();
 
-    const catId = Number(this.recieveCatId);
+    const catId = this.recieveCatId;
 
-    if (catId !== 0) {
+    if (catId !== '') {
       result = result.filter((prd) => prd.catId === catId);
     }
 

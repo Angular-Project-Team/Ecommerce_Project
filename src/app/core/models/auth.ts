@@ -1,9 +1,13 @@
+import { UserAddress, UserRole } from "./user.model";
 export interface User {
-  id?: string;
-  fName: string;
-  lName: string;
+  id: string;
+  firstName: string;
+  lastName: string;
   email: string;
-  phone: string;
+  phoneNumber: string;
   password: string;
-  // confirmPassword: string;
+  avatarUrl: string;
+  address: UserAddress;
+  createdAt: string;
+  role: UserRole;
 }

@@ -9,13 +9,13 @@ export class UserService {
 
   private BASE_URL: string = 'http://localhost:3000/users';
 
-  getUserById(id: number | string) {
+  getUserById(id:string) {
     return this.http.get(`${this.BASE_URL}/${id}`);
   }
   getAllUsers() {
     return this.http.get(this.BASE_URL);
   }
-  updateUserData(id: number, data: any) {
+  updateUserData(id: string, data: any) {
     return this.http.patch(`${this.BASE_URL}/${id}`, data);
   }
 }

@@ -14,10 +14,10 @@ export class Product {
   @Input() myproduct: ProductType = {} as ProductType;
   @Output() favoriteChange = new EventEmitter<ProductType>();
 
-  constructor(private productService: ProductService,private router: Router) {}
+  constructor(private productService: ProductService, private router: Router) { }
 
   goToDetails() {
-    const id = Number(this.myproduct?.id);
+    const id = this.myproduct?.id;
     if (!id) return;
     this.productService.productbyId(id).subscribe({
       next: () => this.router.navigate(['/product', id]),
@@ -27,7 +27,7 @@ export class Product {
 
   toggleFavorite() {
     this.myproduct.isFavorite = !this.myproduct.isFavorite;
-      this.favoriteChange.emit(this.myproduct);
+    this.favoriteChange.emit(this.myproduct);
     // Update backend
     this.productService.updateProduct(this.myproduct.id, this.myproduct).subscribe({
       next: (res) => {
@@ -40,10 +40,10 @@ export class Product {
       },
     });
   }
-// toggleFavorite() {
-//   this.myproduct.isFavorite = !this.myproduct.isFavorite;
-//   this.favoriteChange.emit(this.myproduct);
-// }
+  // toggleFavorite() {
+  //   this.myproduct.isFavorite = !this.myproduct.isFavorite;
+  //   this.favoriteChange.emit(this.myproduct);
+  // }
 
 
   share() {

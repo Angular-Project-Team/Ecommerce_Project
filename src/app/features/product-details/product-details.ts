@@ -32,17 +32,17 @@ import { Subject, takeUntil } from 'rxjs';
 export class ProductDetails implements OnInit, OnDestroy {
   productName: string = '';
   categoryName: string = '';
-  categoryId: number = 0;
-  productId = 0;
+  categoryId: string = '';
+  productId = '';
   product = signal({} as ProductType);
   private readonly destroy$ = new Subject<void>();
 
-  constructor(private route: ActivatedRoute, private productService: ProductService, private router: Router,private cartService: CartService) {}
+  constructor(private route: ActivatedRoute, private productService: ProductService, private router: Router, private cartService: CartService) { }
 
   ngOnInit() {
     this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe({
       next: (params) => {
-        const id = Number(params.get('id'));
+        const id = params.get('id');
         if (!id) return;
         this.refresh(id);
       },
@@ -55,7 +55,7 @@ export class ProductDetails implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private refresh(id: number) {
+  private refresh(id: string) {
     this.productId = id;
     const product = database.products.find((p: any) => p.id === id);
 
@@ -83,28 +83,28 @@ export class ProductDetails implements OnInit, OnDestroy {
   selectedColor!: string;
   quantity: number = 1;
 
-onColorSelected(color: string) {
-  this.selectedColor = color;
-}
+  onColorSelected(color: string) {
+    this.selectedColor = color;
+  }
 
-onQuantityChanged(qty: number) {
-  this.quantity = qty;
-}
+  onQuantityChanged(qty: number) {
+    this.quantity = qty;
+  }
 
-handleAddToCart(event: { productId: number; color: string; quantity: number }) {
-  this.cartService.addToCart({
-    productId: Number(event.productId),
-    color: event.color,
-    quantity: event.quantity
-  }).subscribe({
-    next: () => console.log('Added to cart'),
-    error: (err) => console.error(err),
-  });
-console.log(event);
-}
+  handleAddToCart(event: { productId: string; color: string; quantity: number }) {
+    this.cartService.addToCart({
+      productId: event.productId,
+      color: event.color,
+      quantity: event.quantity
+    }).subscribe({
+      next: () => console.log('Added to cart'),
+      error: (err) => console.error(err),
+    });
+    console.log(event);
+  }
 
-onFavoriteChange(updated: ProductType) {
-  this.product.set({ ...this.product(), isFavorite: updated.isFavorite });
-}
+  onFavoriteChange(updated: ProductType) {
+    this.product.set({ ...this.product(), isFavorite: updated.isFavorite });
+  }
 
 }

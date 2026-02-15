@@ -22,20 +22,20 @@ export class Register {
 
   registerForm: FormGroup = new FormGroup(
     {
-      fName: new FormControl(null, [
+      firstName: new FormControl(null, [
         Validators.required,
         Validators.minLength(3),
         Validators.maxLength(20),
         Validators.pattern(/^[a-zA-Z\s\u0600-\u06FF]+$/),
       ]),
-      lName: new FormControl(null, [
+      lastName: new FormControl(null, [
         Validators.required,
         Validators.minLength(3),
         Validators.maxLength(20),
         Validators.pattern(/^[a-zA-Z\s\u0600-\u06FF]+$/),
       ]),
       email: new FormControl(null, [Validators.required, Validators.email]),
-      phone: new FormControl(null, [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
+      phoneNumber: new FormControl(null, [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
       password: new FormControl(null, [Validators.required, Validators.minLength(6)]),
       confirmPassword: new FormControl(null, Validators.required),
     },
@@ -57,24 +57,24 @@ export class Register {
       return;
     }
 
-    const { email, phone } = this.registerForm.value;
+    const { email, phoneNumber } = this.registerForm.value;
 
-    this.authService.checkUserExists(email, phone).subscribe({
+    this.authService.checkUserExists(email, phoneNumber).subscribe({
       next: (users) => {
         const emailTaken = users.find((u) => u.email === email);
-        const phoneTaken = users.find((u) => u.phone === phone);
+        const phoneTaken = users.find((u) => u.phoneNumber === phoneNumber);
 
         if (emailTaken || phoneTaken) {
           if (emailTaken) {
             this.registerForm.get('email')?.setErrors({ emailExists: true });
           }
           if (phoneTaken) {
-            this.registerForm.get('phone')?.setErrors({ phoneExists: true });
+            this.registerForm.get('phoneNumber')?.setErrors({ phoneExists: true });
           }
           this.flag = true;
         } else {
           const { confirmPassword, ...userData } = this.registerForm.value;
-          this.authService.registerForm(userData).subscribe({
+          this.authService.registerForm({...userData, role: "user", avatarUrl: null, address: { streetAddress: null, city: null, zipCode: null, fullAddress: null}, createdAt: new Date()}).subscribe({
             next: (response) => {
               console.log('User Saved Successfully', response);
               this.router.navigate(['/login']);
@@ -90,7 +90,7 @@ export class Register {
         //     this.registerForm.get('email')?.setErrors({ emailExists: true });
         //   }
         //   if (phoneTaken) {
-        //     this.registerForm.get('phone')?.setErrors({ phoneExists: true });
+        //     this.registerForm.get('phoneNumber')?.setErrors({ phoneExists: true });
         //   }
 
         //   this.registerForm.markAllAsTouched();

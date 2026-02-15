@@ -14,18 +14,18 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class Filter implements OnChanges {
   constructor(private productServices: CategoriesService,
-     private route: ActivatedRoute
-  ) {}
+    private route: ActivatedRoute
+  ) { }
 
   categories = signal<CategoryType[]>([]);
-  selectedCatId: number = 0;
+  selectedCatId: string = '';
   selectedMaterial: string = '';
   selectedPrice: string = '';
   @Input() searchTerm: string = '';
 
   // Create signals for all filter values
   searchTermSignal = signal<string>('');
-  selectedCatIdSignal = signal<number>(0);
+  selectedCatIdSignal = signal<string>('');
   selectedMaterialSignal = signal<string>('');
   selectedPriceSignal = signal<string>('');
 
@@ -39,18 +39,19 @@ export class Filter implements OnChanges {
   //   });
 
   // }
-    ngOnInit() {
+  ngOnInit() {
     this.productServices.allCategories().subscribe({
       next: (data) => this.categories.set(data),
     });
 
 
     this.route.queryParams.subscribe(params => {
-      const catId = Number(params['catId']) || 0;
+      const catId = params['catId'] || '';
 
       this.selectedCatId = catId;
       this.selectedCatIdSignal.set(catId);
-    });}
+    });
+  }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['searchTerm']) {

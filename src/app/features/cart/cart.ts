@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule , RelatedProducts],
+  imports: [CommonModule, RelatedProducts],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css'],
 })
@@ -34,7 +34,7 @@ export class Cart implements OnInit {
 
   total = computed(() => this.subtotal() + this.shipping());
 
-  constructor(private cartService: CartService,private productService: ProductService, private router: Router) {}
+  constructor(private cartService: CartService, private productService: ProductService, private router: Router) { }
 
   ngOnInit() {
     this.productService.allProducts().subscribe({
@@ -52,7 +52,7 @@ export class Cart implements OnInit {
   }
 
   private buildViewItem(item: CartItem): CartViewItem | null {
-    const product = this.products().find((p) => Number(p.id) === item.productId);
+    const product = this.products().find((p) => p.id === item.productId);
     if (!product) return null;
 
     const price = Number(product.price) || 0;
@@ -102,7 +102,7 @@ export class Cart implements OnInit {
   }
 
   gotoCheckout() {
-   if(this.items().length === 0) return;
-   this.router.navigate(['/checkout']);
+    if (this.items().length === 0) return;
+    this.router.navigate(['/checkout']);
   }
 }
