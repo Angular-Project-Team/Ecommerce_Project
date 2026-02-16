@@ -24,7 +24,9 @@
       "material": "gold",
       "description": "Antique-inspired gold ring with intricate floral engravings and ornate detailing.",
       "productCode": "RG-002",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 5
     },
     {
       "catId": "ct1",
@@ -190,7 +192,9 @@
       "material": "gold",
       "description": "Medium-sized gold hoops adorned with colorful gemstones for everyday elegance.",
       "productCode": "ER-004",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 4
     },
     {
       "catId": "ct2",
@@ -244,7 +248,9 @@
       "material": "diamond",
       "description": "Secure lever-back earrings in 18k gold with cushion-cut center stones.",
       "productCode": "ER-008",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 3
     },
     {
       "catId": "ct2",
@@ -284,7 +290,9 @@
       "material": "gold",
       "description": "Multi-strand necklace set with varying chain lengths for a trendy layered look.",
       "productCode": "NK-001",
-      "isFavorite": true
+      "isFavorite": false,
+      "status": "In Stock",
+      "stock": 10
     },
     {
       "catId": "ct3",
@@ -296,7 +304,9 @@
       "material": "silver",
       "description": "Bold collar necklace featuring an array of colorful gemstones in ornate settings.",
       "productCode": "NK-002",
-      "isFavorite": true
+      "isFavorite": false,
+      "status": "Out of Stock",
+      "stock": 0
     },
     {
       "catId": "ct3",
@@ -308,7 +318,9 @@
       "material": "gold",
       "description": "Simple yet elegant thin gold chain perfect for everyday wear or layering.",
       "productCode": "NK-003",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "Low Stock",
+      "stock": 2
     },
     {
       "catId": "ct3",
@@ -390,7 +402,9 @@
       "material": "gold",
       "description": "Center diamond surrounded by halo of smaller stones on white gold chain.",
       "productCode": "NK-009",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 5
     },
     {
       "catId": "ct3",
@@ -514,7 +528,9 @@
       "material": "silver",
       "description": "Lustrous freshwater pearl bracelet with ornate gold clasp and spacers.",
       "productCode": "BR-008",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 4
     },
     {
       "catId": "ct4",
@@ -582,7 +598,9 @@
       "material": "gold",
       "description": "Premium Swiss-made automatic watch with exhibition caseback and sapphire crystal.",
       "productCode": "WT-003",
-      "isFavorite": false
+      "isFavorite": true,
+      "status": "In Stock",
+      "stock": 3
     },
     {
       "catId": "ct5",
@@ -707,66 +725,7 @@
     {
       "id": "ct5",
       "name": "Watches",
-      "image": "/images/category/WatchCat.png",
-      "id": "ca3d"
-    }
-  ],
-  "cart": [
-    {
-      "id": "fa3e",
-      "productId": 10,
-      "color": "#D3AF37",
-      "quantity": 1,
-      "cartId": "cart-1770806946559-mrc642"
-    },
-    {
-      "id": "1965",
-      "productId": 14,
-      "color": "#D3AF37",
-      "quantity": 1,
-      "cartId": "cart-1771096504967-3brxvf"
-    },
-    {
-      "id": "7252",
-      "productId": 10,
-      "color": "#D3AF37",
-      "quantity": 1,
-      "cartId": "cart-1771097008178-p5rpgd"
-    },
-    {
-      "id": "eb7f",
-      "productId": 14,
-      "color": "#d1d5db",
-      "quantity": 1,
-      "cartId": "cart-1771097168294-ifc4s8"
-    },
-    {
-      "id": "8549",
-      "productId": 14,
-      "color": "#f8b996",
-      "quantity": 2,
-      "cartId": "cart-1771097168294-ifc4s8"
-    },
-    {
-      "id": "3c40",
-      "productId": 14,
-      "color": "#D3AF37",
-      "quantity": 1,
-      "cartId": "cart-1771098387081-itz1cy"
-    },
-    {
-      "id": "9358",
-      "productId": 23,
-      "color": "#D3AF37",
-      "quantity": 2,
-      "cartId": "cart-1771098522635-gezvke"
-    },
-    {
-      "id": "97e4",
-      "productId": 50,
-      "color": "#f8b996",
-      "quantity": 4,
-      "cartId": "cart-1771151067875-opucdq"
+      "image": "/images/category/WatchCat.png"
     }
   ],
   "cart": [],
@@ -892,16 +851,26 @@
       "firstName": "Omar",
       "lastName": "Osama",
       "email": "omarosama@gmail.com",
-      "phone": "01014412212",
-      "password": "C0c0nut_oi1"
+      "phoneNumber": "01014412212",
+      "password": "C0c0nut_oi1",
+      "role": "user"
     },
     {
-      "id": "a6fc",
-      "fName": "Rodan",
-      "lName": "Mohamed",
-      "email": "rodan@gmail.com",
-      "phone": "01012345678",
-      "password": "123456"
+      "id": "532e",
+      "firstName": "Amr",
+      "lastName": "Othman",
+      "email": "2002amrkhaled@gmail.com",
+      "phoneNumber": "01276772637",
+      "password": "bodaas@1234",
+      "role": "user",
+      "avatarUrl": null,
+      "address": {
+        "streetAddress": null,
+        "city": null,
+        "zipCode": null,
+        "fullAddress": null
+      },
+      "createdAt": "2026-02-15T14:15:51.601Z"
     }
   ],
   "payments": [
@@ -1014,7 +983,7 @@
       "tax": 189.9,
       "total": 2088.9,
       "paymentMethod": "paypal",
-      "status": "cancelled",
+      "status": "pending",
       "shippingAddress": {
         "city": "New York",
         "streetAddress": "123 Diamond Street",
@@ -1022,7 +991,7 @@
         "zipCode": "10001"
       },
       "createdAt": "2025-01-20T10:15:00Z",
-      "cancelledAt": "2026-02-15T11:45:57.813Z"
+      "estimatedDeliveryDate": "2025-02-05T00:00:00Z"
     },
     {
       "id": "ord3",
@@ -1051,460 +1020,8 @@
       "createdAt": "2025-02-01T16:45:00Z"
     },
     {
-      "id": "ord-001",
-      "userId": 1,
-      "cartId": null,
-      "status": "cancelled",
-      "cancelledAt": "2026-02-15T11:46:01.631Z"
-    },
-    {
-      "id": "ord-002",
-      "userId": 2,
-      "cartId": null,
-      "status": "delivered"
-    },
-    {
-      "id": "ord-003",
-      "userId": 3,
-      "cartId": null,
-      "status": "processing"
-    },
-    {
-      "id": "ord-1770680326974",
-      "userId": 1,
-      "cartId": null,
-      "status": "processing"
-    },
-    {
-      "id": "ord-1770680809028",
-      "userId": 1,
-      "cartId": "cart-1770680661453-rsjgj0",
-      "status": "processing",
-      "items": [
-        {
-          "id": "f2d7",
-          "productId": 35,
-          "color": "#f8b996",
-          "quantity": 3,
-          "cartId": "cart-1770680661453-rsjgj0"
-        },
-        {
-          "id": "a124",
-          "productId": 11,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770680661453-rsjgj0"
-        },
-        {
-          "id": "b406",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 2,
-          "cartId": "cart-1770680661453-rsjgj0"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770680925793",
-      "userId": 1,
-      "cartId": "cart-1770680809097-xks2a2",
-      "status": "cancelled",
-      "items": [
-        {
-          "id": "7743",
-          "productId": 14,
-          "color": "#d1d5db",
-          "quantity": 2,
-          "cartId": "cart-1770680809097-xks2a2"
-        }
-      ],
-      "cancelledAt": "2026-02-15T11:46:04.118Z"
-    },
-    {
-      "id": "ord-1770681085518",
-      "userId": 1,
-      "cartId": "cart-1770680925823-yqnzua",
-      "status": "processing",
-      "items": [
-        {
-          "id": "59d8",
-          "productId": 18,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770680925823-yqnzua"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681135467",
-      "userId": 1,
-      "cartId": "cart-1770681085545-lzm5tb",
-      "status": "processing",
-      "items": [
-        {
-          "id": "2027",
-          "productId": 8,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681085545-lzm5tb"
-        },
-        {
-          "id": "c6f9",
-          "productId": 18,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770681085545-lzm5tb"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681321554",
-      "userId": 1,
-      "cartId": "cart-1770681135495-mbrbyw",
-      "status": "processing",
-      "items": [
-        {
-          "id": "de16",
-          "productId": 5,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770681135495-mbrbyw"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681392384",
-      "userId": 1,
-      "cartId": "cart-1770681321586-olrsuq",
-      "status": "processing",
-      "items": [
-        {
-          "id": "872a",
-          "productId": 21,
-          "color": "#d1d5db",
-          "quantity": 2,
-          "cartId": "cart-1770681321586-olrsuq"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681538544",
-      "userId": 1,
-      "cartId": "cart-1770681392412-5r8jbz",
-      "status": "processing",
-      "items": [
-        {
-          "id": "e2e4",
-          "productId": 27,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770681392412-5r8jbz"
-        },
-        {
-          "id": "7af8",
-          "productId": 38,
-          "color": "#f8b996",
-          "quantity": 2,
-          "cartId": "cart-1770681392412-5r8jbz"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681574938",
-      "userId": 1,
-      "cartId": "cart-1770681538579-0xiwdv",
-      "status": "processing",
-      "items": [
-        {
-          "id": "ba61",
-          "productId": 10,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681538579-0xiwdv"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681598780",
-      "userId": 1,
-      "cartId": "cart-1770681574978-ac6loe",
-      "status": "processing",
-      "items": [
-        {
-          "id": "e678",
-          "productId": 23,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681574978-ac6loe"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681721771",
-      "userId": 1,
-      "cartId": "cart-1770681598898-fh09a0",
-      "status": "processing",
-      "items": [
-        {
-          "id": "6e20",
-          "productId": 30,
-          "color": "#d1d5db",
-          "quantity": 3,
-          "cartId": "cart-1770681598898-fh09a0"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681774237",
-      "userId": 1,
-      "cartId": "cart-1770681721810-8lk1ec",
-      "status": "processing",
-      "items": [
-        {
-          "id": "6f14",
-          "productId": 37,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681721810-8lk1ec"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681810121",
-      "userId": 1,
-      "cartId": "cart-1770681774264-0m9c6w",
-      "status": "processing",
-      "items": [
-        {
-          "id": "8075",
-          "productId": 4,
-          "color": "#D3AF37",
-          "quantity": 2,
-          "cartId": "cart-1770681774264-0m9c6w"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681840934",
-      "userId": 1,
-      "cartId": "cart-1770681810145-fl4b4u",
-      "status": "processing",
-      "items": [
-        {
-          "id": "44a3",
-          "productId": 9,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681810145-fl4b4u"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770681924889",
-      "userId": 1,
-      "cartId": "cart-1770681840965-tvrt0w",
-      "status": "processing",
-      "items": [
-        {
-          "id": "2268",
-          "productId": 33,
-          "color": "#d1d5db",
-          "quantity": 2,
-          "cartId": "cart-1770681840965-tvrt0w"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770682465570",
-      "userId": 1,
-      "cartId": "cart-1770681924921-qdphni",
-      "status": "processing",
-      "items": [
-        {
-          "id": "6bdf",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770681924921-qdphni"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770682653245",
-      "userId": 1,
-      "cartId": "cart-1770682465603-rttnnc",
-      "status": "processing",
-      "items": [
-        {
-          "id": "aa9d",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770682465603-rttnnc"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770682706399",
-      "userId": 1,
-      "cartId": "cart-1770682653292-p1cwgd",
-      "status": "processing",
-      "items": [
-        {
-          "id": "21fd",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 2,
-          "cartId": "cart-1770682653292-p1cwgd"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805356638",
-      "userId": 1,
-      "cartId": "cart-1770682706426-kfqgmj",
-      "status": "processing",
-      "items": [
-        {
-          "id": "7875",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770682706426-kfqgmj"
-        },
-        {
-          "id": "76c1",
-          "productId": 23,
-          "color": "#D3AF37",
-          "quantity": 2,
-          "cartId": "cart-1770682706426-kfqgmj"
-        },
-        {
-          "id": "f590",
-          "productId": 38,
-          "color": "#f8b996",
-          "quantity": 1,
-          "cartId": "cart-1770682706426-kfqgmj"
-        },
-        {
-          "id": "2c44",
-          "productId": 35,
-          "color": "#f8b996",
-          "quantity": 3,
-          "cartId": "cart-1770682706426-kfqgmj"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805497901",
-      "userId": 1,
-      "cartId": "cart-1770805356686-kkbn8e",
-      "status": "processing",
-      "items": [
-        {
-          "id": "2328",
-          "productId": 15,
-          "color": "#d1d5db",
-          "quantity": 8,
-          "cartId": "cart-1770805356686-kkbn8e"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805649586",
-      "userId": 1,
-      "cartId": "cart-1770805497930-xny56r",
-      "status": "processing",
-      "items": [
-        {
-          "id": "3d8c",
-          "productId": 14,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770805497930-xny56r"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805749263",
-      "userId": 1,
-      "cartId": "cart-1770805649612-j4jeai",
-      "status": "processing",
-      "items": [
-        {
-          "id": "dba8",
-          "productId": 43,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770805649612-j4jeai"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805782872",
-      "userId": 1,
-      "cartId": "cart-1770805749292-hdj8xy",
-      "status": "processing",
-      "items": [
-        {
-          "id": "82e2",
-          "productId": 18,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770805749292-hdj8xy"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805826434",
-      "userId": 1,
-      "cartId": "cart-1770805782903-3159w0",
-      "status": "processing",
-      "items": [
-        {
-          "id": "64ae",
-          "productId": 18,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770805782903-3159w0"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770805987011",
-      "userId": 1,
-      "cartId": "cart-1770805826468-cgm05e",
-      "status": "processing",
-      "items": [
-        {
-          "id": "4dc0",
-          "productId": 18,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1770805826468-cgm05e"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770806026369",
-      "userId": 1,
-      "cartId": "cart-1770805987046-17l0ux",
-      "status": "processing",
-      "items": [
-        {
-          "id": "a1b8",
-          "productId": 2,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1770805987046-17l0ux"
-        }
-      ]
-    },
-    {
-      "id": "ord-1770806850243",
-      "userId": 1,
-      "cartId": "cart-1770806026401-ey0cue",
-      "status": "processing",
+      "id": "ord-1771162589303",
+      "userId": "u1",
       "items": [
         {
           "productId": "p29",
@@ -1519,59 +1036,7 @@
       "tax": 128,
       "total": 1290,
       "status": "processing",
-      "items": [
-        {
-          "id": "b7d9",
-          "productId": 14,
-          "color": "#D3AF37",
-          "quantity": 2,
-          "cartId": "cart-1771098322089-afa3gu"
-        }
-      ]
-    },
-    {
-      "id": "ord-1771151067841",
-      "userId": 1,
-      "cartId": "cart-1771019884215-m3351f",
-      "status": "processing",
-      "items": [
-        {
-          "id": "cdb1",
-          "productId": 29,
-          "color": "#f8b996",
-          "quantity": 8,
-          "cartId": "cart-1771019884215-m3351f"
-        }
-      ]
-    },
-    {
-      "id": "ord-1771156210398",
-      "userId": 1,
-      "cartId": "cart-1771156109719-ltwecw",
-      "status": "processing",
-      "items": [
-        {
-          "id": "2637",
-          "productId": 14,
-          "color": "#d1d5db",
-          "quantity": 3,
-          "cartId": "cart-1771156109719-ltwecw"
-        },
-        {
-          "id": "6086",
-          "productId": 21,
-          "color": "#D3AF37",
-          "quantity": 1,
-          "cartId": "cart-1771156109719-ltwecw"
-        },
-        {
-          "id": "9de5",
-          "productId": 23,
-          "color": "#d1d5db",
-          "quantity": 1,
-          "cartId": "cart-1771156109719-ltwecw"
-        }
-      ]
+      "createdAt": "2026-02-15T13:36:29.303Z"
     }
   ]
 }
