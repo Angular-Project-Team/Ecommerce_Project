@@ -22,7 +22,7 @@ export class UserProfile implements OnInit {
   private readonly authService = inject(AuthService);
 
   userId = this.authService.getUserId();
-  user = signal<User | "">("");
+  user = signal<User>({firstName: '', lastName: '', email: '', password: ''} as User);
 
   logout() {
     localStorage.removeItem('userToken');
