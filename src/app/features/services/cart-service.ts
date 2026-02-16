@@ -59,8 +59,11 @@ export class CartService {
   loadCount() {
     this.getCart().subscribe({
       next: (items) => {
-        const unique = new Set(items.map((i) => `${i.productId}-${i.color}`));
-        this.cartCount.set(unique.size);
+        const totalQuantity = items.reduce(
+          (sum, item) => sum + (Number(item.quantity) || 0),
+          0
+        );
+        this.cartCount.set(totalQuantity);
       },
       error: () => this.cartCount.set(0),
     });

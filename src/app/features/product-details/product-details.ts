@@ -80,7 +80,7 @@ export class ProductDetails implements OnInit, OnDestroy {
     });
   }
 
-  selectedColor!: string;
+  selectedColor: string = '';
   quantity: number = 1;
 
   onColorSelected(color: string) {
@@ -97,7 +97,11 @@ export class ProductDetails implements OnInit, OnDestroy {
       color: event.color,
       quantity: event.quantity
     }).subscribe({
-      next: () => console.log('Added to cart'),
+      next: () => {
+        this.selectedColor = '';
+        this.quantity = 1;
+        console.log('Added to cart');
+      },
       error: (err) => console.error(err),
     });
     console.log(event);

@@ -728,7 +728,22 @@
       "image": "/images/category/WatchCat.png"
     }
   ],
-  "cart": [],
+  "cart": [
+    {
+      "id": "ca0f",
+      "productId": "p11",
+      "color": "#d1d5db",
+      "quantity": 4,
+      "cartId": "cart-1771280415207-xsz6p7"
+    },
+    {
+      "id": "3ad2",
+      "productId": "p23",
+      "color": "#D3AF37",
+      "quantity": 1,
+      "cartId": "cart-1771280415207-xsz6p7"
+    }
+  ],
   "users": [
     {
       "id": "f535",
@@ -871,6 +886,23 @@
         "fullAddress": null
       },
       "createdAt": "2026-02-15T14:15:51.601Z"
+    },
+    {
+      "id": "c070",
+      "firstName": "Reem",
+      "lastName": "Rashad",
+      "email": "reem@gmail.com",
+      "phoneNumber": "01202025847",
+      "password": "0123456r",
+      "role": "user",
+      "avatarUrl": null,
+      "address": {
+        "city": "Ismailia",
+        "streetAddress": "Egypt , Ismailia",
+        "fullAddress": "",
+        "zipCode": "41511"
+      },
+      "createdAt": "2026-02-16T21:59:30.108Z"
     }
   ],
   "payments": [
@@ -926,6 +958,15 @@
       "cardNumber": "3456",
       "expiryDate": "09/28",
       "cardholderName": "Jessica Williams",
+      "isDefault": true
+    },
+    {
+      "id": "",
+      "userId": "c070",
+      "cardType": "mastercard",
+      "cardNumber": "1547",
+      "expiryDate": "11/28",
+      "cardholderName": "Reem Rashad",
       "isDefault": true
     }
   ],
@@ -1037,6 +1078,41 @@
       "total": 1290,
       "status": "processing",
       "createdAt": "2026-02-15T13:36:29.303Z"
+    },
+    {
+      "id": "ord-1771280415172",
+      "userId": "c070",
+      "items": [
+        {
+          "productId": "p2",
+          "productName": "Vintage Floral Gold Ring",
+          "productImage": "https://www.pngmart.com/files/15/Antique-Jewellery-PNG-File.png",
+          "price": 75,
+          "quantity": 1,
+          "total": 75
+        },
+        {
+          "productId": "p23",
+          "productName": "Delicate Gold Chain Necklace",
+          "productImage": "https://www.pngmart.com/files/1/Jewellery-Chain-Transparent-Background.png",
+          "price": 325,
+          "quantity": 1,
+          "total": 325
+        },
+        {
+          "productId": "p38",
+          "productName": "Pearl Strand Bracelet",
+          "productImage": "https://www.pngmart.com/files/23/Bracelet-PNG-File.png",
+          "price": 525,
+          "quantity": 3,
+          "total": 1575
+        }
+      ],
+      "subtotal": 1975,
+      "tax": 197.5,
+      "total": 1985,
+      "status": "processing",
+      "createdAt": "2026-02-16T22:20:15.172Z"
     }
   ]
 }
