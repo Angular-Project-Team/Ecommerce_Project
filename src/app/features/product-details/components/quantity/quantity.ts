@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Output, EventEmitter } from '@angular/core';
+import { Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-quantity',
@@ -9,14 +9,14 @@ import { Output, EventEmitter } from '@angular/core';
   styleUrl: './quantity.css',
 })
 export class Quantity {
- @Output() quantityChanged = new EventEmitter<number>();
-  quantity: number = 1;
+  @Input() quantity: number = 1;
+  @Output() quantityChanged = new EventEmitter<number>();
 
   increase() {
     this.quantity++;
-     if(this.quantity > 10) {
-    this.quantity = 10; 
-  }
+    if (this.quantity > 10) {
+      this.quantity = 10;
+    }
     this.quantityChanged.emit(this.quantity);
   }
 

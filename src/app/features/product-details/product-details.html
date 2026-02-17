@@ -26,10 +26,10 @@
     <p class="text-xl font-bold pb-5">{{product().name}}</p>
     <p class="text-lg font-semibold">{{product().price | currency}}</p>
     <div class="pt-5"><app-rating></app-rating></div>
-    <div class="pt-5"><app-color (colorSelected)="onColorSelected($event)"></app-color></div>
+    <div class="pt-5"><app-color [selectedColor]="selectedColor" (colorSelected)="onColorSelected($event)"></app-color></div>
     <div><p class="text-lg font-semibold pb-2">Quantity:</p></div>
     <div class="flex flex-row flex-wrap items-start justify-start gap-4">
-      <app-quantity (quantityChanged)="onQuantityChanged($event)"></app-quantity>
+      <app-quantity [quantity]="quantity" (quantityChanged)="onQuantityChanged($event)"></app-quantity>
       <app-cart-btn [productId]="product().id" [selectedColor]="selectedColor" [quantity]="quantity" (addToCartClicked)="handleAddToCart($event)"></app-cart-btn>
     </div>
   </div>
